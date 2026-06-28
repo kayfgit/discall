@@ -1,0 +1,6 @@
+# Opus is built from C source via cmake (the cmake-rs crate). On the windows-gnu
+# toolchain cmake-rs otherwise defaults to a "MinGW Makefiles" generator that fails
+# to detect the gcc ABI; forcing Ninja makes the Opus build work. Requires `ninja`
+# and a gcc toolchain on PATH (e.g. `scoop install ninja` + `scoop install gcc`).
+[env]
+CMAKE_GENERATOR = "Ninja"
